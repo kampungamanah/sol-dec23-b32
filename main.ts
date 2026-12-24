@@ -2,7 +2,7 @@
 // (agent-fun/bars-replay/v1, decided on closed bars only; orders fill at the
 // next bar's open under the harness's latency, fee, slippage and impact model).
 //
-// Identity: a half-weight equal core basket across the whole universe keeps
+// Identity: a 35% equal core basket across the whole universe keeps
 // the bot exposed to a broad move it cannot time, while a volatility-regime
 // breakout satellite concentrates the rest only when breadth confirms it.
 //   - Core: CORE_GROSS split equally over every symbol, rebalanced back
@@ -29,16 +29,16 @@
 import { runBars, type OrderInput } from './vendor/makefun-bars.ts';
 
 // ---- strategy parameters (own choices, tuned on the dev window) ----
-const CORE_GROSS = 0.45; // equal-weight core basket, fraction of equity
+const CORE_GROSS = 0.35; // equal-weight core basket, fraction of equity
 const SAT_GROSS_HI = 0.35; // satellite gross when breadth is strong
-const SAT_GROSS_MID = 0.18; // satellite gross when breadth is middling
+const SAT_GROSS_MID = 0.19; // satellite gross when breadth is middling
 const SAT_TOP_HI = 3;
 const SAT_TOP_MID = 2;
 const BREADTH_HI = 0.71; // >= 5 of 7 symbols with positive 6h momentum
 const BREADTH_MID = 0.42; // >= 3 of 7
 const REBALANCE_BARS = 12; // half-day rotation cadence
-const DRIFT = 0.06; // weight band before a rebalance trade is worth its fees
-const ATR_MULT = 2.6; // trailing-stop distance in ATR14 units
+const DRIFT = 0.04; // weight band before a rebalance trade is worth its fees
+const ATR_MULT = 2.2; // trailing-stop distance in ATR14 units
 const HARD_STOP = 0.04; // satellite excess exits at -4% versus average cost
 const MAX_TARGET_WEIGHT = 0.24; // per-symbol cap, under the 25% harness cap
 const MAX_SLIPPAGE_BPS = 250;
