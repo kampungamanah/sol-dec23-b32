@@ -23,7 +23,13 @@ next bar's open under the harness's latency, fee, slippage and pool-impact model
   the satellite gross: strong breadth (≥5/7, median 6h momentum positive) puts 35%
   into the top 3, middling breadth (≥3/7) puts 19% into the top 2, and weak breadth
   holds no satellite. Candidates need near-flat-or-better 6h momentum or a fresh
-  breakout.
+  breakout. The satellite gross figures are pre-cap targets: the per-name
+  satellite slice is added to the core weight and then capped at 24%, and any
+  amount trimmed by that cap is left in cash rather than redistributed, so
+  actual satellite exposure can run below the headline gross when few
+  candidates are eligible. Rebalances run on bars k = 0 and k = 1 to seed the
+  book, then every 12 bars; before bar k = 3, breadth uses the latest bar
+  return in place of 6h momentum, which is not yet measurable.
 - **Risk caps:** per-symbol target weight capped at 24% (under the 25% harness
   cap), orders carry a 250 bps slippage cap, and the satellite excess over the core
   weight carries an ATR trailing stop (peak close since entry − 2.2 × ATR14) plus a
